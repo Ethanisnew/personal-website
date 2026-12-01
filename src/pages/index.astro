@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import WorkCard from '../components/WorkCard.astro';
+import { getCollection } from 'astro:content';
+
+const work = (await getCollection('work')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+const featured = work.filter((w) => w.data.featured).slice(0, 3);
+---
+
+<BaseLayout>
+  <Hero />
+
+  <section class="about-preview container" aria-labelledby="about-preview-title">
+    <div class="about-preview__inner">
+      <header class="about-preview__heading">
+        <p class="eyebrow">Executive summary</p>
+        <h2 id="about-preview-title">Who I am</h2>
+      </header>
+      <div class="about-preview__body">
+        <p>
+          I'm a Computer Science student at the University of Technology, Jamaica,
+          driven by curiosity about how software and infrastructure fit together.
+          I build practical applications, experiment with hardware and networks,
+          and enjoy turning complex problems into clear, maintainable solutions.
+          My work spans full-stack projects, AI and algorithms, and a personal
+          homelab—grounded in persistence, collaboration, and hands-on learning.
+        </p>
+        <a href="/about">More about me <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container">
+    <div class="section-head">
+      <h2>Selected work</h2>
+      <a class="muted" href="/work">All work →</a>
+    </div>
+    <div class="grid">
+      {featured.map((entry) => <WorkCard entry={entry} />)}
+    </div>
+  </section>
+
+</BaseLayout>

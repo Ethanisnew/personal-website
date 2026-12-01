@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" fill="none">
+  <defs>
+    <linearGradient id="background" x1="42" y1="26" x2="592" y2="630" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#DDF1E3"/>
+      <stop offset="1" stop-color="#91CBA8"/>
+    </linearGradient>
+    <linearGradient id="shirt" x1="320" y1="410" x2="320" y2="640" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#277A56"/>
+      <stop offset="1" stop-color="#164B39"/>
+    </linearGradient>
+    <clipPath id="frame">
+      <rect width="640" height="640" rx="42" fill="#fff"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <path fill="url(#background)" d="M0 0h640v640H0z"/>
+    <circle cx="508" cy="142" r="92" fill="#F5FAF3" fill-opacity=".4"/>
+    <circle cx="106" cy="492" r="136" fill="#70B98D" fill-opacity=".22"/>
+    <path d="M113 640c13-107 93-178 207-178s194 71 207 178H113Z" fill="url(#shirt)"/>
+    <path d="M267 420h106v95c-26 30-80 30-106 0v-95Z" fill="#9A5E43"/>
+    <path d="M210 286c0-83 48-141 110-141s110 58 110 141v66c0 84-49 140-110 140s-110-56-110-140v-66Z" fill="#B97956"/>
+    <path d="M207 302c-12-30-14-79-3-117 18-68 67-108 127-108 76 0 130 47 143 119 7 37 2 76-10 108-8-28-19-50-35-70-11-15-23-28-34-49-33 42-91 70-179 74-1 14-4 28-9 43Z" fill="#26372F"/>
+    <path d="M232 298c17-11 38-15 58-11" stroke="#26372F" stroke-width="9" stroke-linecap="round"/>
+    <path d="M351 287c20-4 41 0 58 11" stroke="#26372F" stroke-width="9" stroke-linecap="round"/>
+    <ellipse cx="273" cy="323" rx="7" ry="9" fill="#27352E"/>
+    <ellipse cx="369" cy="323" rx="7" ry="9" fill="#27352E"/>
+    <path d="M320 329c-4 22-10 40-17 53 7 7 17 10 27 8" stroke="#92573F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M287 403c20 17 48 17 68 0" stroke="#744535" stroke-width="8" stroke-linecap="round"/>
+    <path d="M210 310c-24-9-33 6-29 31 4 25 16 39 34 36M430 310c24-9 33 6 29 31-4 25-16 39-34 36" fill="#B97956"/>
+    <path d="m272 474 48 49 48-49" stroke="#E8F4E9" stroke-opacity=".8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M132 106h54M159 79v54" stroke="#fff" stroke-opacity=".55" stroke-width="7" stroke-linecap="round"/>
+  </g>
+</svg>

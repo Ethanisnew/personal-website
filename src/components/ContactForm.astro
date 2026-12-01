@@ -1,0 +1,61 @@
+---
+const recipient = 'raynemowattnew@gmail.com';
+---
+
+<form
+  class="form"
+  id="contact-form"
+  action={`mailto:${recipient}`}
+  data-recipient={recipient}
+  method="POST"
+  enctype="text/plain"
+>
+  <div class="field">
+    <label for="name">Name</label>
+    <input id="name" name="name" type="text" autocomplete="name" required />
+  </div>
+  <div class="field">
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" autocomplete="email" required />
+  </div>
+  <div class="field">
+    <label for="message">Message</label>
+    <textarea id="message" name="message" required></textarea>
+  </div>
+  <button class="btn btn--primary" type="submit">Open email draft</button>
+  <p class="form__status" role="status" aria-live="polite"></p>
+</form>
+
+<script>
+  const form = document.getElementById('contact-form');
+
+  if (!(form instanceof HTMLFormElement)) {
+    throw new Error('Contact form was not found.');
+  }
+
+  const recipient = form.dataset.recipient;
+  if (!recipient) {
+    throw new Error('Contact form recipient was not configured.');
+  }
+
+  const status = form.querySelector<HTMLElement>('.form__status');
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const formData = new FormData(form);
+    const name = String(formData.get('name') ?? '').trim();
+    const email = String(formData.get('email') ?? '').trim();
+    const message = String(formData.get('message') ?? '').trim();
+    const query = new URLSearchParams({
+      subject: `Website message from ${name}`,
+      body: `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
+    });
+
+    if (status) {
+      status.textContent =
+        'Opening an email draft. Review it and press Send to deliver your message.';
+    }
+
+    window.location.href = `mailto:${recipient}?${query.toString()}`;
+  });
+</script>

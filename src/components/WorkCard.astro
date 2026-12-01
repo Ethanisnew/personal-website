@@ -1,0 +1,30 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  entry: CollectionEntry<'work'>;
+}
+
+const { entry } = Astro.props;
+const { title, summary, year, role, tags } = entry.data;
+---
+
+<a class="card card--link reveal" href={`/work/${entry.id}`}>
+  <div class="card__meta">
+    <span>{year}</span>
+    <span aria-hidden="true">·</span>
+    <span>{role}</span>
+  </div>
+  <h3 class="card__title">{title}</h3>
+  <p class="card__summary">{summary}</p>
+  {
+    tags.length > 0 && (
+      <ul class="tags">
+        {tags.slice(0, 3).map((tag) => (
+          <li class="tag">{tag}</li>
+        ))}
+      </ul>
+    )
+  }
+  <span class="card__foot">Read case study →</span>
+</a>

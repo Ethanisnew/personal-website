@@ -1,0 +1,78 @@
+/* ============================================================
+   Design tokens — single source of truth.
+   Light is the default; dark overrides the same variables.
+   ============================================================ */
+:root {
+  color-scheme: light dark;
+
+  /* Palette (light) */
+  --bg: #f4f1e9;
+  --surface: #faf8f2;
+  --surface-2: #ebe6da;
+  --text: #262820;
+  --muted: #686a60;
+  --border: #d7d1c5;
+  --accent: #914e38;
+  --accent-hover: #733d2c;
+  --accent-contrast: #ffffff;
+  --ring: #914e38;
+
+  /* Typography */
+  --font-sans: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Iowan Old Style', Baskerville, 'Palatino Linotype',
+    'Book Antiqua', Georgia, serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas,
+    monospace;
+
+  /* Fluid type scale (min 320px → max 1200px) */
+  --step--1: clamp(0.82rem, 0.8rem + 0.1vw, 0.88rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
+  --step-1: clamp(1.2rem, 1.1rem + 0.5vw, 1.4rem);
+  --step-2: clamp(1.5rem, 1.3rem + 1vw, 1.9rem);
+  --step-3: clamp(1.9rem, 1.5rem + 2vw, 2.6rem);
+  --step-4: clamp(2.4rem, 1.7rem + 3.4vw, 3.6rem);
+  --step-5: clamp(3rem, 1.9rem + 5.2vw, 5rem);
+
+  /* Spacing (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  /* Layout */
+  --container: 72rem;
+  --measure: 68ch;
+  --radius: 6px;
+  --radius-sm: 4px;
+  --section-space: clamp(3rem, 6vw, 6rem);
+
+  /* Effects */
+  --shadow-sm: 0 1px 2px rgba(35, 31, 24, 0.04);
+  --shadow-md: 0 8px 24px -16px rgba(35, 31, 24, 0.14);
+  --border-width: 1px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 180ms;
+}
+
+[data-theme='dark'] {
+  --bg: #191a17;
+  --surface: #22231f;
+  --surface-2: #2a2a25;
+  --text: #eeece4;
+  --muted: #b0ada2;
+  --border: #3a3932;
+  --accent: #d99878;
+  --accent-hover: #e7ae91;
+  --accent-contrast: #201b17;
+  --ring: #d99878;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 12px 32px -16px rgba(0, 0, 0, 0.7);
+}

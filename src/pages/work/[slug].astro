@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('work');
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { title, summary, year, role, tags, metrics } = entry.data;
+---
+
+<BaseLayout title={`${title} — Case Study`} description={summary}>
+  <article class="section container">
+    <header class="article-head">
+      <p class="eyebrow">{year} · {role}</p>
+      <h1>{title}</h1>
+      <p class="lead">{summary}</p>
+      {tags.length > 0 && (
+        <ul class="tags" style="margin-top: var(--space-4)">
+          {tags.map((tag) => <li class="tag">{tag}</li>)}
+        </ul>
+      )}
+    </header>
+
+    {metrics.length > 0 && (
+      <div class="metrics" style="margin-bottom: var(--space-7)">
+        {metrics.map((m) => (
+          <div>
+            <div class="metric__value">{m.value}</div>
+            <div class="metric__label">{m.label}</div>
+          </div>
+        ))}
+      </div>
+    )}
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

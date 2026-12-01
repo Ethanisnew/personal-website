@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactForm from '../components/ContactForm.astro';
+---
+
+<BaseLayout
+  title="Contact — Rayne Mowatt"
+  description="Get in touch about work, collaborations, or a good conversation."
+>
+  <section class="section container">
+    <header class="article-head">
+      <p class="eyebrow">Contact</p>
+      <h1>Let's talk</h1>
+      <p class="lead">
+        Have a project in mind or just want to say hello? Fill out the form to
+        open a message in your email app, then review and send it.
+      </p>
+    </header>
+
+    <ContactForm />
+
+    <div class="contact-info" style="margin-top: var(--space-7); padding: var(--space-5); background: var(--surface); border: var(--border-width) solid var(--border); border-radius: var(--radius);">
+      <h3 style="margin-bottom: var(--space-3)">Direct Contact</h3>
+      <dl style="display: grid; gap: var(--space-3); margin: 0;">
+        <div style="display: flex; gap: var(--space-3); align-items: baseline;">
+          <dt style="font-weight: 600; min-width: 80px;">Email:</dt>
+          <dd style="margin: 0;"><a href="mailto:raynemowattnew@gmail.com">raynemowattnew@gmail.com</a></dd>
+        </div>
+        <div style="display: flex; gap: var(--space-3); align-items: baseline;">
+          <dt style="font-weight: 600; min-width: 80px;">Phone:</dt>
+          <dd style="margin: 0;">+1 (876) 364-7522</dd>
+        </div>
+        <div style="display: flex; gap: var(--space-3); align-items: baseline;">
+          <dt style="font-weight: 600; min-width: 80px;">Website:</dt>
+          <dd style="margin: 0;"><a href="https://mywebsite.com" target="_blank" rel="noopener noreferrer">mywebsite.com</a></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+</BaseLayout>
