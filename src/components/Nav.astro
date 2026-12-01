@@ -1,32 +1,37 @@
 ---
-import { SITE } from '../site';
+/** Renders primary navigation and controls for theme and mobile menu state. */
+import { SITE, withBase } from '../site';
 
-const path = Astro.url.pathname;
-const isActive = (href: string) =>
-  href === '/' ? path === '/' : path === href || path.startsWith(href + '/');
+const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const homePath = withBase('/').replace(/\/+$/, '') || '/';
+// Keep parent navigation items active on their nested routes.
+const isActive = (href: string) => {
+  const route = withBase(href).replace(/\/+$/, '') || '/';
+  return route === homePath
+    ? path === route
+    : path === route || path.startsWith(`${route}/`);
+};
 ---
 
 <header class="site-header">
   <nav class="nav container" aria-label="Primary">
-    <a class="brand" href="/">
+    <a class="brand" href={withBase('/')}>
       <span class="brand__mark" aria-hidden="true"></span>
-      <span>{SITE.name}</span>
+      <span>Executive Turtle</span>
     </a>
 
     <ul class="nav__links" id="nav-links">
-      {
-        SITE.nav.map((item) => (
-          <li>
-            <a
-              class="nav__link"
-              href={item.href}
-              aria-current={isActive(item.href) ? 'page' : undefined}
-            >
-              {item.label}
-            </a>
-          </li>
-        ))
-      }
+      {SITE.nav.map((item) => (
+        <li>
+          <a
+            class="nav__link"
+            href={withBase(item.href)}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        </li>
+      ))}
     </ul>
 
     <div class="nav__actions">
@@ -36,12 +41,35 @@ const isActive = (href: string) =>
         aria-label="Toggle color theme"
         title="Toggle color theme"
       >
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <svg
+          class="icon-moon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
         </svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <svg
+          class="icon-sun"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
           <circle cx="12" cy="12" r="4" />
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          <path
+            d="M12 2v2
+              M12 20v2
+              M4.93 4.93l1.41 1.41
+              M17.66 17.66l1.41 1.41
+              M2 12h2
+              M20 12h2
+              M4.93 19.07l1.41-1.41
+              M17.66 6.34l1.41-1.41"
+          />
         </svg>
       </button>
 
@@ -52,7 +80,13 @@ const isActive = (href: string) =>
         aria-expanded="false"
         aria-controls="nav-links"
       >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
           <path d="M3 6h18M3 12h18M3 18h18" />
         </svg>
       </button>
@@ -63,6 +97,7 @@ const isActive = (href: string) =>
 <script>
   const root = document.documentElement;
   const toggle = document.querySelector('.theme-toggle');
+  // Persist the visitor's theme choice between page loads.
   toggle?.addEventListener('click', () => {
     const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
     root.dataset.theme = next;
@@ -73,6 +108,7 @@ const isActive = (href: string) =>
 
   const menuBtn = document.querySelector('.nav__menu-btn');
   const links = document.getElementById('nav-links');
+  // Synchronize the mobile menu's visibility with its accessible state.
   menuBtn?.addEventListener('click', () => {
     const open = links?.getAttribute('data-open') === 'true';
     links?.setAttribute('data-open', String(!open));

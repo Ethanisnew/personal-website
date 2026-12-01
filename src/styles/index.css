@@ -1,3 +1,4 @@
+/* Imports shared theme tokens, base rules, layout, and component styles. */
 @import './tokens.css';
 @import './base.css';
 @import './layout.css';

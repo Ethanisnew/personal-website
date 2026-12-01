@@ -1,5 +1,6 @@
 ---
-import { SITE } from '../site';
+/** Shows the homepage profile, contact link, and welcome message. */
+import { SITE, withBase } from '../site';
 
 const email = SITE.socials.find((social) => social.label === 'Email');
 ---
@@ -8,25 +9,34 @@ const email = SITE.socials.find((social) => social.label === 'Email');
   <div class="profile-bar">
     <img
       class="profile-bar__avatar"
-      src="/profile-avatar.svg"
-      alt={`Illustrated portrait placeholder for ${SITE.name}`}
+      src={withBase('/assets/profile-avatar.svg')}
+      alt={`Portrait of ${SITE.name}`}
       width="640"
       height="640"
     />
     <div class="profile-bar__identity">
       <p class="profile-bar__name">{SITE.name}</p>
-      <p class="profile-bar__detail">{SITE.role} <span aria-hidden="true">·</span> {SITE.location}</p>
+      <p class="profile-bar__detail">
+        {SITE.role} <span aria-hidden="true">·</span> {SITE.location}
+      </p>
     </div>
-    {email && <a class="profile-bar__contact" href={email.href}>Get in touch <span aria-hidden="true">↗</span></a>}
+    {email && (
+      <a class="profile-bar__contact" href={email.href}>
+        Get in touch <span aria-hidden="true">↗</span>
+      </a>
+    )}
   </div>
 
   <div class="hero__copy">
-    <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> Welcome</p>
     <h1 class="hero__name">Welcome. I'm Rayne.</h1>
     <p class="hero__tagline">{SITE.tagline}</p>
     <div class="hero__actions">
-      <a class="btn btn--primary" href="/work">Explore my work <span aria-hidden="true">→</span></a>
-      <a class="btn btn--ghost" href="/about">A little about me</a>
+      <a class="btn btn--primary" href={withBase('/work')}>
+        Explore my work <span aria-hidden="true">→</span>
+      </a>
+      <a class="btn btn--ghost" href={withBase('/about')}>
+        A little about me
+      </a>
     </div>
   </div>
 </section>

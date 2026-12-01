@@ -11,7 +11,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "format": "prettier --write src .github README.md astro.config.mjs package.json tsconfig.json prettier.config.mjs --ignore-unknown && prettier --parser html --write public/**/*.svg",
+    "format:check": "prettier --check src .github README.md astro.config.mjs package.json tsconfig.json prettier.config.mjs --ignore-unknown && prettier --parser html --check public/**/*.svg"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.2.1",
@@ -19,6 +21,8 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
+    "prettier": "^3.10.1",
+    "prettier-plugin-astro": "^1.1.2",
     "typescript": "^5.7.2"
   },
   "allowScripts": {

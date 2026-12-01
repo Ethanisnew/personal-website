@@ -1,9 +1,11 @@
 ---
+/** Displays navigation guidance when a requested route does not exist. */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../site';
 ---
 
 <BaseLayout
-  title="Page not found — Alex Rivera"
+  title="Page not found — Rayne Mowatt"
   description="The page you were looking for doesn't exist."
   noindex
 >
@@ -16,8 +18,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </p>
     </header>
     <div class="hero__actions">
-      <a class="btn btn--primary" href="/">Back home</a>
-      <a class="btn btn--ghost" href="/work">View work</a>
+      <a class="btn btn--primary" href={withBase('/')}>
+        Back home
+      </a>
+      <a class="btn btn--ghost" href={withBase('/work')}>
+        View work
+      </a>
     </div>
   </section>
 </BaseLayout>

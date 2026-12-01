@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#0b0d10" />
-  <rect x="80" y="80" width="10" height="10" rx="3" fill="#7c93ff" />
-  <text x="104" y="90" font-family="system-ui, sans-serif" font-size="26" font-weight="600" fill="#e9ebef">Alex Rivera</text>
-  <text x="80" y="300" font-family="system-ui, sans-serif" font-size="72" font-weight="700" fill="#e9ebef">Software Engineer</text>
-  <text x="80" y="370" font-family="system-ui, sans-serif" font-size="34" fill="#9aa1ac">Fast, accessible, considered web products.</text>
-  <rect x="80" y="540" width="120" height="4" rx="2" fill="#7c93ff" />
-</svg>

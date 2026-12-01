@@ -1,4 +1,5 @@
 ---
+/** Generates the detailed case-study page for each work collection entry. */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection, render } from 'astro:content';
 
@@ -18,12 +19,16 @@ const { title, summary, year, role, tags, metrics } = entry.data;
 <BaseLayout title={`${title} — Case Study`} description={summary}>
   <article class="section container">
     <header class="article-head">
-      <p class="eyebrow">{year} · {role}</p>
+      <p class="eyebrow">
+        {year} · {role}
+      </p>
       <h1>{title}</h1>
       <p class="lead">{summary}</p>
       {tags.length > 0 && (
         <ul class="tags" style="margin-top: var(--space-4)">
-          {tags.map((tag) => <li class="tag">{tag}</li>)}
+          {tags.map((tag) => (
+            <li class="tag">{tag}</li>
+          ))}
         </ul>
       )}
     </header>

@@ -1,6 +1,10 @@
 ---
+/**
+ * Provides the shared HTML shell, SEO metadata, navigation, footer, and theme
+ * initialization for every page.
+ */
 import '../styles/index.css';
-import { SITE } from '../site';
+import { SITE, withBase } from '../site';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 
@@ -14,11 +18,17 @@ export interface Props {
 const {
   title = SITE.title,
   description = SITE.description,
-  ogImage = '/og-image.svg',
+  ogImage = withBase('/assets/og-image.svg'),
   noindex = false,
 } = Astro.props;
 
-const canonical = new URL(Astro.url.pathname, Astro.site ?? SITE.url).href;
+const basePath = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const pagePath = Astro.url.pathname;
+const routePath =
+  basePath && (pagePath === basePath || pagePath.startsWith(`${basePath}/`))
+    ? pagePath.slice(basePath.length) || '/'
+    : pagePath;
+const canonical = new URL(withBase(routePath), Astro.site ?? SITE.url).href;
 
 const personJsonLd = {
   '@context': 'https://schema.org',
@@ -35,7 +45,11 @@ const personJsonLd = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="icon"
+      href={withBase('/assets/favicon.svg')}
+      type="image/svg+xml"
+    />
     <link rel="canonical" href={canonical} />
 
     <title>{title}</title>
@@ -46,7 +60,10 @@ const personJsonLd = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL(ogImage, Astro.site ?? SITE.url).href} />
+    <meta
+      property="og:image"
+      content={new URL(ogImage, Astro.site ?? SITE.url).href}
+    />
     <meta name="twitter:card" content="summary_large_image" />
 
     <script is:inline>
@@ -64,10 +81,15 @@ const personJsonLd = {
       })();
     </script>
 
-    <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(personJsonLd)}
+    />
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
     <Nav />
     <main id="main">
       <slot />
@@ -80,8 +102,7 @@ const personJsonLd = {
         var header = document.querySelector('.site-header');
         if (header) {
           var onScroll = function () {
-            header.dataset.scrolled =
-              window.scrollY > 8 ? 'true' : 'false';
+            header.dataset.scrolled = window.scrollY > 8 ? 'true' : 'false';
           };
           onScroll();
           window.addEventListener('scroll', onScroll, { passive: true });

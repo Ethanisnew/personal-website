@@ -1,13 +1,19 @@
 ---
+/** Lists all academic and personal projects, grouped by project type. */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import WorkCard from '../../components/WorkCard.astro';
 import { getCollection } from 'astro:content';
 
 const work = (await getCollection('work')).sort(
-  (a, b) => a.data.order - b.data.order
+  (a, b) => a.data.order - b.data.order,
 );
-const academicProjects = work.filter((entry) => entry.data.role === 'Academic Project');
-const personalProjects = work.filter((entry) => entry.data.role === 'Personal Project');
+// Separate project types while preserving each collection's configured order.
+const academicProjects = work.filter(
+  (entry) => entry.data.role === 'Academic Project',
+);
+const personalProjects = work.filter(
+  (entry) => entry.data.role === 'Personal Project',
+);
 ---
 
 <BaseLayout
@@ -25,16 +31,24 @@ const personalProjects = work.filter((entry) => entry.data.role === 'Personal Pr
     </header>
 
     <section class="project-group" aria-labelledby="academic-projects-title">
-      <h2 class="project-group__title" id="academic-projects-title">Academic projects</h2>
+      <h2 class="project-group__title" id="academic-projects-title">
+        Academic projects
+      </h2>
       <div class="grid">
-        {academicProjects.map((entry) => <WorkCard entry={entry} />)}
+        {academicProjects.map((entry) => (
+          <WorkCard entry={entry} />
+        ))}
       </div>
     </section>
 
     <section class="project-group" aria-labelledby="personal-projects-title">
-      <h2 class="project-group__title" id="personal-projects-title">Personal projects</h2>
+      <h2 class="project-group__title" id="personal-projects-title">
+        Personal projects
+      </h2>
       <div class="grid">
-        {personalProjects.map((entry) => <WorkCard entry={entry} />)}
+        {personalProjects.map((entry) => (
+          <WorkCard entry={entry} />
+        ))}
       </div>
     </section>
   </section>

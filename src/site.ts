@@ -1,23 +1,38 @@
+/** Central site identity, metadata, social links, and primary navigation. */
 export const SITE = {
   name: 'Rayne Mowatt',
   role: 'Computer Science Student',
   title: 'Rayne Mowatt — Computer Science Student',
   description:
-    'Personal website and portfolio of Rayne Mowatt, a Computer Science student at the University of Technology, Jamaica. Showcasing projects, skills, and professional background.',
-  url: 'https://mywebsite.com',
+    'Personal website and portfolio of Rayne Mowatt, a Computer Science student ' +
+    'at the University of Technology, Jamaica. Showcasing projects, skills, and ' +
+    'professional background.',
+  url: 'https://ethanisnew.github.io/personal-website',
   tagline: 'Building software, tinkering with hardware, and solving problems.',
-  location: 'Jamaica',
+  location: 'Kingston, Jamaica',
   socials: [
-    { label: 'GitHub', href: 'https://github.com/' },
-    { label: 'LinkedIn', href: 'https://linkedin.com/in/' },
+    { label: 'GitHub', href: 'https://github.com/Ethanisnew' },
+    {
+      label: 'LinkedIn',
+      href: 'https://www.linkedin.com/in/rayne-mowatt-a336a329a',
+    },
     { label: 'Email', href: 'mailto:raynemowattnew@gmail.com' },
+    { label: 'YouTube', href: 'https://youtu.be/qUO_bQSszxo' },
   ],
   nav: [
     { label: 'Work', href: '/work' },
+    { label: 'Interests', href: '/interests' },
     { label: 'Dream', href: '/dream' },
     { label: 'About', href: '/about' },
     { label: 'Contact', href: '/contact' },
   ],
 } as const;
+
+const baseUrl = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
+export const withBase = (path: string): string =>
+  `${baseUrl}${path.replace(/^\/+/, '')}`;
 
 export type NavItem = (typeof SITE.nav)[number];

@@ -58,7 +58,9 @@
   font-size: var(--step-0);
   padding: var(--space-2) var(--space-3);
   border-radius: 0;
-  transition: color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+  transition:
+    color var(--dur) var(--ease),
+    background-color var(--dur) var(--ease);
 }
 
 .nav__link:hover {
@@ -174,12 +176,6 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
-}
-
-.footer__tagline {
-  color: var(--text);
-  font-family: var(--font-serif);
-  font-size: var(--step-0);
 }
 
 .footer__links {

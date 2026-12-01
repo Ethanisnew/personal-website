@@ -179,8 +179,10 @@ ol {
   font-size: var(--step-0);
   line-height: 1;
   cursor: pointer;
-  transition: background-color var(--dur) var(--ease),
-    border-color var(--dur) var(--ease), color var(--dur) var(--ease),
+  transition:
+    background-color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    color var(--dur) var(--ease),
     transform var(--dur) var(--ease);
 }
 
