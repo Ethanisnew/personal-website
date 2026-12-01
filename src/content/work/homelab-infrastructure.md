@@ -2,15 +2,15 @@
 # Case study for the self-hosted homelab and infrastructure setup.
 title: Homelab Portal
 summary:
-  Repurposed a 2012 MacBook Pro into an Ubuntu Linux server hosting news
-  aggregation, backups, DNS ad-blocking, notes, weather dashboard, and
+  Repurposed a 2012 MacBook Pro into a Tailscale-enabled Linux server hosting
+  news aggregation, backups, DNS ad-blocking, notes, weather dashboard, and
   penetration testing lab.
 repository: https://github.com/Ethanisnew/homelab-portal
 year: 2026
 role: Personal Project
 featured: true
-order: 4
-tags: [Linux, Ubuntu, Docker, Networking, Self-Hosting, Security]
+order: 3
+tags: [Linux, Tailscale, Docker, Networking, Self-Hosting, Security]
 metrics:
   - label: Uptime
     value: '99.8%'
@@ -60,6 +60,10 @@ networking configuration, and ongoing maintenance.
 - Set up Tailscale VPN for secure remote access
 - Hardened SSH (key-only, fail2ban, non-standard port) and configured UFW
   firewall
+- Used AI-assisted troubleshooting and prompt engineering to debug Linux
+  configurations and generate Bash scripts for server automation
+- Leveraged LLMs (ChatGPT/Claude) to speed up Docker container setup and
+  troubleshoot network routing issues within the homelab
 - Created penetration testing lab with vulnerable VMs (Metasploitable, DVWA) on
   isolated VLAN
 

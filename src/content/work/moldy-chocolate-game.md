@@ -7,7 +7,7 @@ summary:
 repository: https://github.com/Ethanisnew/moldy-chocolate
 year: 2026
 role: Academic Project
-featured: true
+featured: false
 order: 3
 tags: [Python, Game Theory, Algorithms, Minimax]
 metrics:

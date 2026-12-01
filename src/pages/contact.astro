@@ -2,7 +2,6 @@
 /** Presents contact information and the prefilled email-draft form. */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ContactForm from '../components/ContactForm.astro';
-import { SITE } from '../site';
 ---
 
 <BaseLayout
@@ -18,26 +17,33 @@ import { SITE } from '../site';
 
     <ContactForm />
 
-    <div class="contact-info">
-      <h3 class="contact-info__title">Direct Contact</h3>
+    <div class="contact-info" aria-labelledby="contact-info-title">
+      <div class="contact-info__intro">
+        <p class="eyebrow">Prefer a direct message?</p>
+        <h2 class="contact-info__title" id="contact-info-title">
+          Direct contact
+        </h2>
+        <p class="contact-info__description">
+          Reach out by email or phone. I’d be glad to hear from you.
+        </p>
+      </div>
       <dl class="contact-info__list">
         <div class="contact-info__item">
-          <dt class="contact-info__label">Email:</dt>
+          <dt class="contact-info__label">Email</dt>
           <dd class="contact-info__value">
-            <a href="mailto:raynemowattnew@gmail.com">
+            <a
+              class="contact-info__link"
+              href="mailto:raynemowattnew@gmail.com"
+            >
               raynemowattnew@gmail.com
             </a>
           </dd>
         </div>
         <div class="contact-info__item">
-          <dt class="contact-info__label">Phone:</dt>
-          <dd class="contact-info__value">+1 (876) 364-7522</dd>
-        </div>
-        <div class="contact-info__item">
-          <dt class="contact-info__label">Website:</dt>
+          <dt class="contact-info__label">Phone</dt>
           <dd class="contact-info__value">
-            <a href={SITE.url} target="_blank" rel="noopener noreferrer">
-              ethanisnew.github.io/personal-website
+            <a class="contact-info__link" href="tel:+18763647522">
+              +1 (876) 364-7522
             </a>
           </dd>
         </div>

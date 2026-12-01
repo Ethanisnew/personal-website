@@ -9,7 +9,7 @@ year: 2026
 role: Academic Project
 featured: true
 order: 1
-tags: [Spring Boot, Java, PostgreSQL, REST API]
+tags: [Spring Boot, Java, MySQL, REST API]
 metrics:
   - label: Ticket Volume
     value: 500+
@@ -41,8 +41,8 @@ integration.
 
 ## Process
 
-- Designed normalized PostgreSQL schema with tables for tickets, users,
-  departments, SLAs, and audit logs
+- Designed normalized MySQL schema with tables for tickets, users, departments,
+  SLAs, and audit logs
 - Built RESTful API with Spring Boot using layered architecture (controller,
   service, repository)
 - Implemented JWT-based authentication with role-based access control (Student,
