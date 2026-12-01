@@ -6,24 +6,36 @@ import { getCollection } from 'astro:content';
 const work = (await getCollection('work')).sort(
   (a, b) => a.data.order - b.data.order
 );
+const academicProjects = work.filter((entry) => entry.data.role === 'Academic Project');
+const personalProjects = work.filter((entry) => entry.data.role === 'Personal Project');
 ---
 
 <BaseLayout
-  title="Work — Alex Rivera"
+  title="Work — Rayne Mowatt"
   description="Selected case studies and projects."
 >
   <section class="section container">
     <header class="article-head">
-      <p class="eyebrow">Portfolio</p>
+      <p class="eyebrow">Projects</p>
       <h1>Work</h1>
       <p class="lead">
-        A selection of projects where I owned the outcome — from architecture to
-        the last accessibility audit.
+        Explore my academic and personal projects across software, networking,
+        and infrastructure.
       </p>
     </header>
 
-    <div class="grid">
-      {work.map((entry) => <WorkCard entry={entry} />)}
-    </div>
+    <section class="project-group" aria-labelledby="academic-projects-title">
+      <h2 class="project-group__title" id="academic-projects-title">Academic projects</h2>
+      <div class="grid">
+        {academicProjects.map((entry) => <WorkCard entry={entry} />)}
+      </div>
+    </section>
+
+    <section class="project-group" aria-labelledby="personal-projects-title">
+      <h2 class="project-group__title" id="personal-projects-title">Personal projects</h2>
+      <div class="grid">
+        {personalProjects.map((entry) => <WorkCard entry={entry} />)}
+      </div>
+    </section>
   </section>
 </BaseLayout>

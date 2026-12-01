@@ -7,9 +7,15 @@ interface Props {
 
 const { entry } = Astro.props;
 const { title, summary, year, role, tags } = entry.data;
+const repositoryUrl = `https://github.com/Ethanisnew/${entry.id}`;
 ---
 
-<a class="card card--link reveal" href={`/work/${entry.id}`}>
+<a
+  class="card card--link"
+  href={repositoryUrl}
+  target="_blank"
+  rel="noopener noreferrer"
+>
   <div class="card__meta">
     <span>{year}</span>
     <span aria-hidden="true">·</span>
@@ -26,5 +32,5 @@ const { title, summary, year, role, tags } = entry.data;
       </ul>
     )
   }
-  <span class="card__foot">Read case study →</span>
+  <span class="card__foot">See More ↗</span>
 </a>
