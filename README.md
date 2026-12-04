@@ -31,7 +31,8 @@ To preview the production build locally, run `npm run preview` after building.
 
 ## Deployment
 
-The workflow in `.github/workflows/deploy.yml` runs on pushes to `main` and can
-also be started manually from the repository's **Actions** tab. It checks and
-builds the site, then deploys the generated `dist/` directory to GitHub Pages.
-On its first run, the workflow enables GitHub Pages for the repository.
+For the first deployment, a repository administrator must open **Settings →
+Pages** and set the build and deployment source to **GitHub Actions**. The
+workflow in `.github/workflows/deploy.yml` then checks and builds the site and
+deploys the generated `dist/` directory on pushes to `main`. It can also be
+started manually from the repository's **Actions** tab.
