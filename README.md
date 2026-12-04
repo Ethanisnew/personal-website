@@ -1,4 +1,6 @@
 # Rayne Mowatt — Personal Website
+I am not a web developer.
+
 
 An Astro static site hosted on GitHub Pages.
 
