@@ -4,7 +4,7 @@ title: AI Route Navigator (Prolog)
 summary:
   A Python interface and Prolog knowledge base for finding practical routes
   through rural Jamaican communities.
-repository: https://github.com/BullyB33f/AI_SEM1_2026
+repository: https://github.com/Ethanisnew/jamaica_pathfinder
 year: 2026
 role: Academic Project
 featured: true
