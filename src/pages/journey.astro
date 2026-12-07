@@ -107,9 +107,9 @@ const lessons = [
 ];
 
 const getSentences = (text: string): string[] =>
-  text.match(/[^.!?]+[.!?]+(?:[”’"')\]]+)?|[^.!?]+$/g)?.map((sentence) =>
-    sentence.trim(),
-  ) ?? [];
+  text
+    .match(/[^.!?]+[.!?]+(?:[”’"')\]]+)?|[^.!?]+$/g)
+    ?.map((sentence) => sentence.trim()) ?? [];
 
 const getParagraphs = (text: string, sentenceCount = 3): string[] => {
   const sentences = getSentences(text);
@@ -162,7 +162,9 @@ const learningLessons = lessons.map((lesson, index) => {
               <h3>{item.title}</h3>
             </header>
             <div class="journey__card__body">
-              {item.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+              {item.paragraphs.map((paragraph) => (
+                <p>{paragraph}</p>
+              ))}
             </div>
           </article>
         ))}
@@ -183,7 +185,9 @@ const learningLessons = lessons.map((lesson, index) => {
               <h3>{item.title}</h3>
             </header>
             <div class="journey__card__body">
-              {item.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+              {item.paragraphs.map((paragraph) => (
+                <p>{paragraph}</p>
+              ))}
             </div>
           </article>
         ))}
@@ -205,7 +209,9 @@ const learningLessons = lessons.map((lesson, index) => {
             </header>
             <div class="journey__card__body">
               <p class="journey__card__lead">{item.lead}</p>
-              {item.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+              {item.paragraphs.map((paragraph) => (
+                <p>{paragraph}</p>
+              ))}
             </div>
           </article>
         ))}

@@ -25,7 +25,9 @@
   object-fit: cover;
   border-radius: 2px;
   border: var(--border-width) solid var(--border);
-  transition: transform var(--dur) var(--ease), border-color var(--dur) var(--ease);
+  transition:
+    transform var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
 }
 
 .profile-bar__avatar:hover {
@@ -311,7 +313,8 @@
   border-color: var(--accent);
   text-decoration: none;
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px -12px color-mix(in srgb, var(--accent) 25%, transparent);
+  box-shadow: 0 8px 24px -12px
+    color-mix(in srgb, var(--accent) 25%, transparent);
 }
 
 .card__meta {
