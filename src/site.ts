@@ -1,8 +1,8 @@
 /** Central site identity, metadata, social links, and primary navigation. */
 export const SITE = {
   name: 'Rayne Mowatt',
-  role: 'Computer Science Student',
-  title: 'Rayne Mowatt — Computer Science Student',
+  role: 'BSc in Computing Student',
+  title: 'Rayne Mowatt — BSc in Computing Student',
   description:
     'Personal website and portfolio of Rayne Mowatt, a Computer Science student ' +
     'at the University of Technology, Jamaica. Showcasing projects, skills, and ' +
@@ -20,8 +20,8 @@ export const SITE = {
     { label: 'YouTube', href: 'https://youtu.be/qUO_bQSszxo' },
   ],
   nav: [
-    { label: 'Work', href: '/work' },
-    { label: 'Interests', href: '/interests' },
+    { label: 'Projects', href: '/work' },
+    { label: 'Journey', href: '/journey' },
     { label: 'Dream', href: '/dream' },
     { label: 'About', href: '/about' },
     { label: 'Contact', href: '/contact' },

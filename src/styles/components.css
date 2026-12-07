@@ -25,6 +25,12 @@
   object-fit: cover;
   border-radius: 2px;
   border: var(--border-width) solid var(--border);
+  transition: transform var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+
+.profile-bar__avatar:hover {
+  transform: scale(1.02);
+  border-color: var(--accent);
 }
 
 .profile-bar__identity {
@@ -130,7 +136,6 @@
 }
 
 .about-preview__body p {
-  max-width: 65ch;
   color: var(--muted);
 }
 
@@ -160,7 +165,6 @@
 }
 
 .contact-info__description {
-  max-width: 34ch;
   color: var(--muted);
 }
 
@@ -298,12 +302,16 @@
   border-radius: 0;
   transition:
     color var(--dur) var(--ease),
-    border-color var(--dur) var(--ease);
+    border-color var(--dur) var(--ease),
+    transform var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
 }
 
 .card--link:hover {
   border-color: var(--accent);
   text-decoration: none;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px -12px color-mix(in srgb, var(--accent) 25%, transparent);
 }
 
 .card__meta {

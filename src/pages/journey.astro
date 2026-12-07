@@ -1,0 +1,308 @@
+---
+/** Documents Rayne's academic cases, personal incidents, and lessons learned. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const academicCases = [
+  {
+    number: 'Case Study 1',
+    title: 'Helpdesk System – Project Management & Conflict Resolution',
+    paragraphs: [
+      'For the Helpdesk group project, I initially assumed a standard member role, but it quickly became apparent that the designated group leader was entirely uncommunicative and the other members were stalled waiting for direction. Realizing the project was at risk, I took the initiative to lead.',
+      'I reviewed the project requirements, created a centralized GitHub repository with a pre-configured project skeleton, and established specific roles for each member (Frontend, Systems, and Database). I hosted a virtual kickoff meeting to align everyone and set clear expectations for documentation and project charts. Over the next few weeks, I conducted individual check-ins to monitor progress and manage the merging of branches into the main repository.',
+      'When one member consistently failed to deliver his portion and began bottlenecking the project, I escalated the issue to the lecturer. To ensure the team did not fail, I designed and implemented the systems architecture myself while coordinating the final submission. The project was completed successfully, teaching me the critical importance of early delegation, proactive communication, and using version control as a team management tool.',
+    ],
+  },
+  {
+    number: 'Case Study 2',
+    title: 'AI Route Solver – Version Control Recovery & Technical Pivot',
+    paragraphs: [
+      'This project presented a severe test of my ability to navigate team dysfunction and technical sabotage. The designated group leader completed about 80% of the initial code himself. When I suggested we start over to ensure everyone contributed, I was brushed off.',
+      'Initially, I made the mistake of staying in the group to try and salvage the work rather than leaving. I created a separate Git branch, diagnosed and fixed the broken Prolog algorithms, mapped a rural Jamaican road network to the database, and built the missing Prolog-to-Python bridge. I also completed the Admin Console, GUI, and CLI components from scratch.',
+      'On presentation day, I discovered the group had pushed uncoordinated, last-minute changes to the main repository that broke the application and completely removed the required GUI. I had to intervene live during the presentation, politely pausing my teammate to take over and demonstrate the correct, functional version of the project that I had built. It was a harsh lesson in the importance of branch protection and keeping local backups, but I successfully salvaged the grade.',
+    ],
+  },
+  {
+    number: 'Case Study 3',
+    title: 'Moldy Chocolate Game – Agile Adaptability',
+    paragraphs: [
+      'My experience with this project was a lesson in knowing when to walk away. I was initially placed in a group that was entirely stagnant and uncommunicative. Recognizing that the environment was detrimental to my success, I made the decision to leave and join a different group.',
+      'I integrated quickly into the new team, contributed algorithmic solutions, and was unexpectedly promoted to team lead by my peers due to my proactive approach and technical input.',
+      'The project was completed successfully, reinforcing the value of cutting my losses early and adapting to new team dynamics.',
+    ],
+  },
+];
+
+const incidents = [
+  {
+    number: 'Incident Log 1',
+    title: 'Hardware Compatibility & OS Optimization',
+    paragraphs: [
+      'The first major hurdle in repurposing my 2012 MacBook Pro as a headless Ubuntu server was dealing with the hardware’s age. The default GNOME desktop environment running on Wayland was far too heavy for the older hardware, causing severe system lag and performance degradation.',
+      'Furthermore, the internal Wi-Fi card was completely non-functional, which is a known compatibility issue with Linux on older Apple hardware due to a lack of default open-source Broadcom drivers. To establish an initial internet connection, I utilized USB tethering through my iPhone. Once online, I sourced and installed the proprietary Broadcom Wi-Fi drivers to restore wireless functionality.',
+      'To resolve the performance bottleneck, I completely changed the graphical shell from GNOME to XFCE running on X11. This significantly reduced the RAM and CPU overhead, immediately breathing new life into the machine.',
+      'Finally, I installed and configured OpenSSH and altered the system power settings to prevent the laptop from sleeping when the lid was closed, allowing for true 24/7 headless management.',
+    ],
+  },
+  {
+    number: 'Incident Log 2',
+    title: 'Network Routing & DNS Conflicts',
+    paragraphs: [
+      'After successfully deploying a Pi-hole DNS ad-blocker within a Docker container, I encountered a frustrating network issue where DNS resolution completely failed for my client devices.',
+      'I diagnosed that the Tailscale VPN I was using had its own built-in MagicDNS system that was intercepting DNS requests before they could reach the local Pi-hole.',
+      'To fix this, I accessed the Tailscale Admin Console on the web and added the Pi-hole’s local IP address as a Global Nameserver.',
+      'By enabling the “Override DNS servers” setting, I forced Tailscale to route all client DNS requests through the Pi-hole, successfully restoring ad-blocking functionality across the network.',
+    ],
+  },
+  {
+    number: 'Incident Log 3',
+    title: 'Disaster Recovery & The Single Point of Failure',
+    paragraphs: [
+      'A critical lesson in infrastructure design occurred when a power outage at the server’s physical location took the MacBook offline.',
+      'Because my client devices were routing their internet traffic through the Tailscale VPN and relying on the MacBook’s Pi-hole for DNS resolution, the server’s failure created a massive single point of failure. It completely killed internet connectivity on my client devices.',
+      'To recover, I temporarily disabled Tailscale on my iPhone to restore local connectivity, reverted my Windows machine’s manual DNS settings back to Automatic (DHCP), and flushed the Windows DNS cache.',
+      'To prevent this from ever happening again, I logged into the Tailscale Admin Console and configured Google’s Public DNS (8.8.8.8) as a global fallback nameserver. Now, if the homelab ever goes offline again, my devices will automatically fail over to the backup and maintain internet access.',
+    ],
+  },
+  {
+    number: 'Incident Log 4',
+    title: 'Monitoring Architecture Flaws',
+    paragraphs: [
+      'My initial plan for server monitoring involved using an old Android phone running Termux and Uptime Kuma as a dedicated, independent watchdog node.',
+      'When the phone completely died, I compromised by deploying Uptime Kuma locally as a Docker container directly on the MacBook.',
+      'However, the recent power outage exposed a fatal architectural flaw in this setup: hosting the monitor on the server means it dies when the server dies, rendering it completely blind and unable to send alerts.',
+      'To fix this, I determined that the only reliable method is a cloud-based “Dead Man’s Switch” using a service like Healthchecks.io.',
+      'The new architecture requires the server to continuously ping an external website; if the pings suddenly stop, the external service triggers an alert to my phone, bypassing the local network entirely.',
+    ],
+  },
+];
+
+const lessons = [
+  {
+    title: 'The “Execution” Gap: Building vs. Presenting',
+    paragraphs: [
+      'A recurring obstacle throughout my academic projects has been the presentation phase. Because my teams were often dysfunctional, I frequently ended up building the vast majority of the projects alone, leaving me to present a massive technical scope with very little rehearsal time.',
+      'I realized that being a good engineer requires more than just writing code; it requires the ability to articulate the architecture and command a room.',
+      'My presentation anxiety and naturally soft voice became a liability in these high-pressure moments. I am currently addressing this by practicing my public speaking, recording myself explaining complex technical concepts, and learning to embrace the discomfort of being the center of attention.',
+      'I have learned that a great project is useless if you cannot effectively communicate its value to stakeholders.',
+    ],
+  },
+  {
+    title: 'The “Design for Failure” Philosophy',
+    paragraphs: [
+      'The homelab server outage taught me that relying on a single piece of hardware for core services is a recipe for disaster.',
+      'I learned that true reliability is not about preventing things from breaking; it is about how the system responds when they do.',
+      'I transitioned from a mindset of simply preventing failure to designing for failure, which is a core principle of cybersecurity and infrastructure management.',
+      'Whether it is implementing fallback DNS servers or a cloud-based dead man’s switch, I now build systems with the assumption that the worst will happen.',
+    ],
+  },
+  {
+    title: 'Version Control as a Shield',
+    paragraphs: [
+      'The AI Route Solver disaster, where teammates pushed uncoordinated changes to the main branch at the last minute, taught me a massive lesson about Git.',
+      'I learned that version control is not just an epic save button; it is for protecting myself and my work.',
+      'Moving forward, I will always enforce branch protection rules, require pull requests, and keep a local backup of my working version before any major presentation.',
+      'It transformed my view of Git from a simple storage tool into a critical defensive mechanism in collaborative environments.',
+    ],
+  },
+];
+
+const getSentences = (text: string): string[] =>
+  text.match(/[^.!?]+[.!?]+(?:[”’"')\]]+)?|[^.!?]+$/g)?.map((sentence) =>
+    sentence.trim(),
+  ) ?? [];
+
+const getParagraphs = (text: string, sentenceCount = 3): string[] => {
+  const sentences = getSentences(text);
+  const paragraphs: string[] = [];
+
+  for (let index = 0; index < sentences.length; index += sentenceCount) {
+    paragraphs.push(sentences.slice(index, index + sentenceCount).join(' '));
+  }
+
+  return paragraphs;
+};
+
+const learningLessons = lessons.map((lesson, index) => {
+  const sentences = getSentences(lesson.paragraphs.join(' '));
+
+  return {
+    number: String(index + 1).padStart(2, '0'),
+    title: lesson.title,
+    lead: sentences[0],
+    paragraphs: getParagraphs(sentences.slice(1).join(' '), 3),
+  };
+});
+---
+
+<BaseLayout
+  title="Journey — Rayne Mowatt"
+  description="Academic case studies, technical incidents, and lessons from Rayne's technology journey."
+>
+  <section class="section container journey">
+    <header class="article-head">
+      <p class="eyebrow">Journey</p>
+      <h1>Problems, decisions, and outcomes</h1>
+      <p class="lead">
+        A record of academic and technical challenges told through the
+        Situation, Task, Action, and Result method.
+      </p>
+    </header>
+
+    <section class="journey__section" aria-labelledby="academic-title">
+      <header class="journey__section-head">
+        <p class="eyebrow">Section A</p>
+        <h2 id="academic-title">Academic Case Studies</h2>
+        <p>Leadership & Execution</p>
+      </header>
+      <div class="journey__cards">
+        {academicCases.map((item) => (
+          <article class="journey__card">
+            <header class="journey__card__head">
+              <p class="eyebrow">{item.number}</p>
+              <h3>{item.title}</h3>
+            </header>
+            <div class="journey__card__body">
+              {item.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="journey__section" aria-labelledby="field-notes-title">
+      <header class="journey__section-head">
+        <p class="eyebrow">Section B</p>
+        <h2 id="field-notes-title">Field Notes</h2>
+        <p>Personal Projects & Infrastructure Incidents</p>
+      </header>
+      <div class="journey__cards">
+        {incidents.map((item) => (
+          <article class="journey__card">
+            <header class="journey__card__head">
+              <p class="eyebrow">{item.number}</p>
+              <h3>{item.title}</h3>
+            </header>
+            <div class="journey__card__body">
+              {item.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="journey__section" aria-labelledby="learning-title">
+      <header class="journey__section-head">
+        <p class="eyebrow">Section C</p>
+        <h2 id="learning-title">The Learning Curve</h2>
+        <p>Obstacles & Outcomes</p>
+      </header>
+      <div class="journey__cards journey__cards--lessons">
+        {learningLessons.map((item) => (
+          <article class="journey__card journey__card--lesson">
+            <header class="journey__card__head">
+              <p class="eyebrow">{item.number}</p>
+              <h3>{item.title}</h3>
+            </header>
+            <div class="journey__card__body">
+              <p class="journey__card__lead">{item.lead}</p>
+              {item.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  </section>
+</BaseLayout>
+
+<style>
+  .journey__section {
+    margin-top: var(--space-8);
+  }
+
+  .journey__section-head {
+    padding-bottom: var(--space-4);
+    border-bottom: var(--border-width) solid var(--border);
+  }
+
+  .journey__section-head h2 {
+    margin-top: var(--space-2);
+  }
+
+  .journey__section-head > .eyebrow,
+  .journey__card__head > .eyebrow {
+    font-family: var(--font-mono);
+  }
+
+  .journey__section-head > p:last-child {
+    margin-top: var(--space-2);
+    color: var(--muted);
+  }
+
+  .journey__cards {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+    margin-top: var(--space-5);
+  }
+
+  .journey__card {
+    display: grid;
+    grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
+    column-gap: clamp(var(--space-5), 5vw, var(--space-8));
+    align-items: start;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    background: var(--surface);
+    border: var(--border-width) solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  .journey__card__head {
+    position: sticky;
+    top: var(--space-5);
+    align-self: start;
+  }
+
+  .journey__card h3 {
+    margin-block: var(--space-2) var(--space-4);
+  }
+
+  .journey__card__body {
+    min-width: 0;
+    text-align: left;
+  }
+
+  .journey__card__body p {
+    max-width: 70ch;
+    color: var(--muted);
+    line-height: 1.7;
+    text-align: left;
+  }
+
+  .journey__card__body p + p {
+    margin-top: var(--space-4);
+  }
+
+  .journey__card__body p.journey__card__lead {
+    color: var(--text);
+    font-size: 1.15em;
+  }
+
+  .journey__card--lesson {
+    padding-inline: 0;
+    background: transparent;
+    border: 0;
+    border-top: var(--border-width) solid var(--border);
+    border-radius: 0;
+  }
+
+  @media (max-width: 899px) {
+    .journey__card {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: var(--space-4);
+    }
+
+    .journey__card__head {
+      position: static;
+    }
+  }
+</style>
