@@ -1,5 +1,6 @@
 # Rayne Mowatt — Personal Website
 
+Note: I am not a web developer.
 Personal portfolio built with Astro and deployed to GitHub Pages.
 
 **Live site:** <https://ethanisnew.github.io/personal-website/>
